@@ -1,0 +1,56 @@
+# Jiguang AI — Image & Video Generation MCP Server and API
+
+A hosted (remote) MCP server and REST API that lets AI agents such as Claude Code, Cursor and Codex generate images and videos with models including Seedance, Veo, Wan, Grok, GPT-Image and Nano Banana. Provided by [Jiguang AI](https://vi.91jiguang.com) (极光 AI), the AI creation workbench from TK极光 (TK Jiguang).
+
+- MCP endpoint: `https://vi.91jiguang.com/api/mcp` (Streamable HTTP)
+- REST base URL: `https://vi.91jiguang.com/api/v1`
+- Auth: `Authorization: Bearer <API key>` — create a key in the [developer center](https://vi.91jiguang.com/developer)
+- Billing: pay-as-you-go credits. Listing models and polling tasks are free; creating a task is charged and refunded automatically if it fails
+- Live pricing: [model price table](https://vi.91jiguang.com/model-pricing) ([Markdown](https://vi.91jiguang.com/model-pricing.md), prices in credits and CNY)
+- Full guide for agents (Chinese, always up to date): [agent-guide.md](https://vi.91jiguang.com/api/v1/agent-guide.md)
+
+Nothing to deploy: this repository only contains client configuration, examples and an agent skill. The site, documentation and billing are in Chinese; payment is in CNY.
+
+## Connect via MCP
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http ai-media https://vi.91jiguang.com/api/mcp --header "Authorization: Bearer $AI_MEDIA_API_KEY"
+```
+
+**Cursor** (`.cursor/mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "ai-media": {
+      "url": "https://vi.91jiguang.com/api/mcp",
+      "headers": { "Authorization": "Bearer <API key>" }
+    }
+  }
+}
+```
+
+Other MCP clients use the same URL and header; field names vary by client (`type` may be `http`, `streamableHttp` or `streamable-http`).
+
+## Tools
+
+| Tool | Purpose | Charged |
+| --- | --- | --- |
+| `list_image_models` / `list_video_models` | Available models, parameter combinations and prices | No |
+| `create_image_generation` / `create_video_generation` | Create a generation task (requires `confirmed: true` and a stable `idempotency_key`) | Yes, refunded on failure |
+| `get_generation` | Poll progress and results | No |
+| `prepare_image_upload` | Get an upload URL for a local reference image (public image URLs can be used directly) | No |
+| `list_canvases` / `create_canvas` / `get_canvas` | List, create and read canvases | No |
+| `import_generation_to_canvas` | Put a finished image or video on a canvas | No |
+
+Models, parameters and prices change; always read them from `list_*_models` (MCP) or `GET /models` (REST) instead of hard-coding.
+
+## REST API
+
+List models → create a task → poll until `succeeded`, `failed` or `canceled`. See [`examples/quickstart.py`](examples/quickstart.py) (standard library only) and [`examples/quickstart.mjs`](examples/quickstart.mjs) (Node.js 18+). Machine-readable spec: [OpenAPI JSON](https://vi.91jiguang.com/api/v1/openapi.json).
+
+## License
+
+Examples and documentation are released under the [MIT License](LICENSE). API usage is subject to the [terms of service](https://vi.91jiguang.com/terms-of-service).

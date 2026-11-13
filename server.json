@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tk-jiguang/ai-media",
+  "title": "Jiguang AI Media (极光 AI 图片 / 视频生成)",
+  "description": "Generate images and videos with Seedance, Veo, Wan, Grok, GPT-Image and Nano Banana. Hosted, pay-as-you-go.",
+  "version": "1.0.0",
+  "websiteUrl": "https://vi.91jiguang.com/developers/docs",
+  "repository": {
+    "url": "https://github.com/tk-jiguang/ai-media-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://vi.91jiguang.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <API key>. Create a key at https://vi.91jiguang.com/developer",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
