@@ -44,6 +44,9 @@ Other MCP clients use the same URL and header; field names vary by client (`type
 | `prepare_image_upload` | Get an upload URL for a local reference image (public image URLs can be used directly) | No |
 | `list_canvases` / `create_canvas` / `get_canvas` | List, create and read canvases | No |
 | `import_generation_to_canvas` | Put a finished image or video on a canvas | No |
+| `prepare_video_upload` | Get an upload URL for a local MP4 video (viral source video or reference video) | No |
+| `create_viral_breakdown` / `get_viral_breakdown` / `list_viral_breakdowns` | Viral remake: break down a viral product video (hook, per-segment shots / voiceover, selling points, pacing) | 0.19 credits per breakdown, refunded on failure |
+| `create_clone_plan` / `get_clone_plan` | Viral remake: rewrite the breakdown into a shot list and video prompt for your own product, then pass it to `create_video_generation` | No |
 
 Models, parameters and prices change; always read them from `list_*_models` (MCP) or `GET /models` (REST) instead of hard-coding.
 

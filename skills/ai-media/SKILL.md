@@ -25,6 +25,12 @@ description: 用极光 AI 的接口生成图片或视频（商品主图、模特
 4. **等结果**：每 5–15 秒用 `get_generation`（REST：`GET /generations/{id}`）查一次；`succeeded`、`failed`、`canceled` 是终态。成功后把 `output.assets[].url` 交给用户，链接可能过期，提醒及时保存。
 5. **需要继续编辑时**：用 `create_canvas` 和 `import_generation_to_canvas` 把结果放进画布，把返回的 `board_url` 发给用户。
 
+## 爆款复刻（照着一条爆款视频给用户的商品出视频）
+
+1. 本地 MP4 用 `prepare_video_upload` 上传，再 `create_viral_breakdown`（0.19 积分，需 `confirmed: true`）；用 `get_viral_breakdown` 等到 `succeeded`，把 `markdown` 给用户看。
+2. `create_clone_plan` 传 `breakdown_id`、`product_name`、用户的 `selling_points`、`language`、`seconds`（按视频模型支持的时长）和 `product_images`；用 `get_clone_plan` 等结果，把 `result.shots` 讲给用户，要改就带 `current` + `instruction` 再提交。
+3. 把 `result.generation.input` 当作 `create_video_generation` 的 `input`，选支持该时长的视频模型，报价确认后出片。
+
 ## 注意
 
 - 参考图是网络图片链接时直接放进 `input.images`，不要先上传；只有本地文件才用 `prepare_image_upload`。
