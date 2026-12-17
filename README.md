@@ -115,8 +115,11 @@ claude mcp add --transport http ai-media https://vi.91jiguang.com/api/mcp --head
 | --- | --- | --- |
 | `list_image_models` / `list_video_models` | 查可用模型、参数组合和价格 | 否 |
 | `create_image_generation` / `create_video_generation` | 创建生成任务（需传 `confirmed: true` 和稳定的 `idempotency_key`） | 是，失败退回 |
-| `get_generation` | 查进度和结果 | 否 |
+| `get_balance` | 查剩余积分（每个工具的返回里也带 `credits_balance`） | 否 |
+| `get_generation` / `list_generations` | 查一个任务的进度和结果 / 列出最近的任务 | 否 |
 | `prepare_image_upload` | 参考图是本地文件时申请上传地址；网络图片链接直接用，不必上传 | 否 |
+| `list_assets` / `delete_asset` / `clear_unused_assets` | 查看、删除上传过的素材 | 否 |
+| `get_webhook` / `set_webhook` / `test_webhook` / `delete_webhook` | 配置任务完成通知 | 否 |
 | `list_canvases` / `create_canvas` / `get_canvas` | 画布列表、新建、读取 | 否 |
 | `import_generation_to_canvas` | 把成功的图片或视频放进画布 | 否 |
 | `prepare_video_upload` | 本地 MP4 视频申请上传地址（爆款原片、参考视频） | 否 |

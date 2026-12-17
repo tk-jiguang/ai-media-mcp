@@ -33,6 +33,9 @@ description: 用极光 AI 的接口生成图片或视频（商品主图、模特
 
 ## 注意
 
+- 每个返回都带 `credits_balance`（当前剩余积分）；单独查用 `get_balance`（REST：`GET /balance`）。402 时 `error.details` 写明还差多少。
+- 任务失败看 `error.retryable`：true 可以换新的幂等键原样再提交一次，false 先按 `error.message` 修改。
+- 用户要「做完自动通知」时用 `set_webhook` 配置（需要公网 HTTPS 地址），没有服务器就继续查询。
 - 参考图是网络图片链接时直接放进 `input.images`，不要先上传；只有本地文件才用 `prepare_image_upload`。
 - 图生视频：把成功图片的 URL 放进 `input.images`，再选视频模型。
 - API Key 只放环境变量或 MCP 配置里，不写进代码、提交记录、截图或日志。

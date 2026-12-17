@@ -40,8 +40,11 @@ Other MCP clients use the same URL and header; field names vary by client (`type
 | --- | --- | --- |
 | `list_image_models` / `list_video_models` | Available models, parameter combinations and prices | No |
 | `create_image_generation` / `create_video_generation` | Create a generation task (requires `confirmed: true` and a stable `idempotency_key`) | Yes, refunded on failure |
-| `get_generation` | Poll progress and results | No |
+| `get_balance` | Check remaining credits (every tool result also carries `credits_balance`) | No |
+| `get_generation` / `list_generations` | Poll one task / list recent tasks | No |
 | `prepare_image_upload` | Get an upload URL for a local reference image (public image URLs can be used directly) | No |
+| `list_assets` / `delete_asset` / `clear_unused_assets` | List and delete uploaded assets | No |
+| `get_webhook` / `set_webhook` / `test_webhook` / `delete_webhook` | Configure completion notifications | No |
 | `list_canvases` / `create_canvas` / `get_canvas` | List, create and read canvases | No |
 | `import_generation_to_canvas` | Put a finished image or video on a canvas | No |
 | `prepare_video_upload` | Get an upload URL for a local MP4 video (viral source video or reference video) | No |
