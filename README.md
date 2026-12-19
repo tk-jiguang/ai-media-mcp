@@ -1,8 +1,8 @@
 # 极光 AI 图片 / 视频生成 MCP 与 API
 
-> 让 Claude Code、Cursor、Codex、Trae 等 AI Agent 直接调用图片和视频生成模型（Seedance、Veo、Wan、Grok、GPT-Image、Nano Banana 等）的远程 MCP 服务，同一套能力也提供 REST API。由 [极光 AI](https://vi.91jiguang.com)（TK极光旗下的 AI 创作工作台）提供。
+> 让 Claude Code、Cursor、Codex、Trae 等 AI Agent 直接调用图片和视频生成模型（Seedance、可灵、Veo、Vidu、Wan、Grok、GPT-Image、Nano Banana 等）的远程 MCP 服务，同一套能力也提供 REST API。由 [极光 AI](https://vi.91jiguang.com)（TK极光旗下的 AI 创作工作台）提供。
 
-**English**: A hosted (remote) MCP server and REST API that lets AI agents generate images and videos with models such as Seedance, Veo, Wan, Grok, GPT-Image and Nano Banana. Pay-as-you-go credits, no local install. See [README.en.md](README.en.md).
+**English**: A hosted (remote) MCP server and REST API that lets AI agents generate images and videos with models such as Seedance, Kling, Veo, Vidu, Wan, Grok, GPT-Image and Nano Banana. Pay-as-you-go credits, no local install. See [README.en.md](README.en.md).
 
 - MCP 地址：`https://vi.91jiguang.com/api/mcp`（Streamable HTTP）
 - REST 接口：`https://vi.91jiguang.com/api/v1`
@@ -26,7 +26,7 @@
 <!-- PRICES:START -->
 ## 价格示例
 
-下面是 2026-12-13 05:12（北京时间）的工作台价格快照（人民币按「体验档」档位（¥30 = 30 积分）折算，¥1/积分）。模型会上新、下线和调价，**以[实时价格表](https://vi.91jiguang.com/model-pricing)为准**；通过接口调用时，开放了哪些模型、每个模型当前的价格，都以接口 GET /models 的返回为准。
+下面是 2026-12-20 01:25（北京时间）的工作台价格快照（人民币按「体验档」档位（¥30 = 30 积分）折算，¥1/积分）。模型会上新、下线和调价，**以[实时价格表](https://vi.91jiguang.com/model-pricing)为准**；通过接口调用时，开放了哪些模型、每个模型当前的价格，都以接口 GET /models 的返回为准。
 
 「/次」是每次生成扣的积分；「/张」「/条」是按数量计费，一次生成多张图或多条视频时乘以数量。
 
@@ -59,14 +59,23 @@
 | Seedance2.0 满血 特价版 | 1.25 积分/次 | ¥1.25 | 5–15 秒 | 720p | 9:16 |
 | Seedance2.0-Mini 特价版 | 1.25 积分/次 | ¥1.25 | 5–15 秒 | 720p | 9:16 |
 | HappyWan | 1.4–36 积分/次 | ¥1.4–¥36 | 4–45 秒 | 480p / 720p / 1080p | 16:9 / 9:16 |
-| Grok1.5 标准版 | 1.5 积分/次 | ¥1.5 | 6–15 秒 | 480p / 720p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 |
+| Vidu Q4 | 1.5 积分/次 | ¥1.5 | 4–10 秒 | 720p | 16:9 / 9:16 |
 | Seedance2.0 满血 | 1.5–5.5 积分/次 | ¥1.5–¥5.5 | 4–15 秒 | 720p / 480p | 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16 |
+| Seedance 2.0满血 (升级加速) | 1.5–5.5 积分/次 | ¥1.5–¥5.5 | 4–15 秒 | 720p / 480p | 16:9 / 9:16 |
 | Seedance2.5 Flash | 1.5–8.5 积分/次 | ¥1.5–¥8.5 | 5–30 秒 | 720p / 480p | 16:9 / 9:16 / 1:1 / 3:4 |
+| 可灵 4.5 | 1.55–33.75 积分/次 | ¥1.55–¥33.75 | 4–45 秒 | 480p / 1080p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 21:9 |
+| Grok1.5 标准版 | 1.75 积分/次 | ¥1.75 | 6–15 秒 | 480p / 720p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 |
+| 可灵 4.0 Flash | 1.75 积分/次 | ¥1.75 | 4–10 秒 | 720p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 |
+| Seedance2.6 Flash | 1.75–8.25 积分/次 | ¥1.75–¥8.25 | 4–30 秒 | 720p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 |
 | Seedance2.0 Fast | 2–2.5 积分/次 | ¥2–¥2.5 | 4–15 秒 | 720p / 480p | 16:9 / 9:16 / 1:1 / 3:4（3:4 仅 5–15 秒） |
 | Seedance2.5 | 2–36 积分/次 | ¥2–¥36 | 5–30 秒 | 720p / 480p / 1080p | 16:9 / 9:16 / 1:1 / 3:4 |
 | Wan 3.0 | 2.1–14.25 积分/次 | ¥2.1–¥14.25 | 5–30 秒 | 480p / 720p | 16:9 / 9:16 |
+| Seedance2.6 | 2.2–11.25 积分/次 | ¥2.2–¥11.25 | 4–30 秒 | 720p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 |
+| Seedance2.6 Flash 按次 | 5.25 积分/次 | ¥5.25 | 5–30 秒 | 720p | 16:9 / 9:16 |
+| Seedance2.5 特价版 | 5.5 积分/次 | ¥5.5 | 5–30 秒 | 720p | 9:16 / 1:1 / 3:4 / 4:3 / 16:9 / 21:9 / auto |
 | MAGI-2 | 6.25–6.75 积分/次 | ¥6.25–¥6.75 | 5–30 秒 | 720p / 1080p | 9:16 / 16:9 / 3:4 |
-| Seedance2.5 按次 | 9.5–14 积分/次 | ¥9.5–¥14 | 5–30 秒 | 720p | 16:9 / 9:16 / 1:1 / 3:4 |
+| Seedance2.6 按次 | 7 积分/次 | ¥7 | 5–30 秒 | 720p | 16:9 / 9:16 / 1:1 |
+| Seedance2.5 按次 | 9.5–16 积分/次 | ¥9.5–¥16 | 5–30 秒 | 720p | 16:9 / 9:16 / 1:1 / 3:4 |
 
 <!-- PRICES:END -->
 
