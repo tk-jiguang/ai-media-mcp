@@ -1,5 +1,7 @@
 # 极光 AI 图片 / 视频生成 MCP 与 API
 
+[![Jiguang AI Media MCP server on Glama](https://glama.ai/mcp/connectors/io.github.tk-jiguang/ai-media/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.tk-jiguang/ai-media)
+
 > 让 Claude Code、Cursor、Codex、Trae 等 AI Agent 直接调用图片和视频生成模型（Seedance、可灵、Veo、Vidu、Wan、Grok、GPT-Image、Nano Banana 等）的远程 MCP 服务，同一套能力也提供 REST API。由 [极光 AI](https://vi.91jiguang.com)（TK极光旗下的 AI 创作工作台）提供。
 
 **English**: A hosted (remote) MCP server and REST API that lets AI agents generate images and videos with models such as Seedance, Kling, Veo, Vidu, Wan, Grok, GPT-Image and Nano Banana. Pay-as-you-go credits, no local install. See [README.en.md](README.en.md).

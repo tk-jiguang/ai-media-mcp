@@ -1,5 +1,7 @@
 # Jiguang AI — Image & Video Generation MCP Server and API
 
+[![Jiguang AI Media MCP server on Glama](https://glama.ai/mcp/connectors/io.github.tk-jiguang/ai-media/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.tk-jiguang/ai-media)
+
 A hosted (remote) MCP server and REST API that lets AI agents such as Claude Code, Cursor and Codex generate images and videos with models including Seedance, Kling, Veo, Vidu, Wan, Grok, GPT-Image and Nano Banana. Provided by [Jiguang AI](https://vi.91jiguang.com) (极光 AI), the AI creation workbench from TK极光 (TK Jiguang).
 
 - MCP endpoint: `https://vi.91jiguang.com/api/mcp` (Streamable HTTP)
