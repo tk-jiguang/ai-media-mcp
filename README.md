@@ -120,12 +120,16 @@ claude mcp add --transport http ai-media https://vi.91jiguang.com/api/mcp --head
 
 ### MCP 工具
 
+不带 API Key 也能连接、列出全部工具（方便先看能做什么）；真正调用工具时必须带 Key，没带会返回中文提示告诉你去哪里拿。每个报错都带 `retryable`、`retry_after_seconds` 和 `action`（等一等重试 / 改参数 / 换模型 / 问用户），Agent 照着做就行。
+
 | 工具 | 用途 | 是否扣积分 |
 | --- | --- | --- |
-| `list_image_models` / `list_video_models` | 查可用模型、参数组合和价格 | 否 |
+| `list_image_models` / `list_video_models` | 查可用模型和价格（视频目录是摘要，单个模型的完整参数组合用 `get_model`） | 否 |
+| `get_model` | 查一个模型的全部参数和可选值、能用的参数组合、完整价格表 | 否 |
+| `quote_generation` | 下单前试算：按真下单的规则检查模型、素材和参数，算出这一单要扣的准确积分，不建单 | 否 |
 | `create_image_generation` / `create_video_generation` | 创建生成任务（需传 `confirmed: true` 和稳定的 `idempotency_key`） | 是，失败退回 |
 | `get_balance` | 查剩余积分（每个工具的返回里也带 `credits_balance`） | 否 |
-| `get_generation` / `list_generations` | 查一个任务的进度和结果 / 列出最近的任务 | 否 |
+| `get_generation` / `list_generations` | 查一个任务的进度和结果（可带 `wait_seconds`，最多在服务端等 25 秒再返回）/ 列出最近的任务 | 否 |
 | `prepare_image_upload` | 参考图是本地文件时申请上传地址；网络图片链接直接用，不必上传 | 否 |
 | `list_assets` / `delete_asset` / `clear_unused_assets` | 查看、删除上传过的素材 | 否 |
 | `get_webhook` / `set_webhook` / `test_webhook` / `delete_webhook` | 配置任务完成通知 | 否 |
@@ -143,6 +147,11 @@ claude mcp add --transport http ai-media https://vi.91jiguang.com/api/mcp --head
 # 1. 查模型（不扣积分）
 curl "https://vi.91jiguang.com/api/v1/models" -H "Authorization: Bearer $AI_MEDIA_API_KEY"
 
+# 1.5 试算（不扣积分、不建单）：同样的请求体加 ?validate_only=true，返回要扣的积分（credits）和余额够不够（enough_credits）
+curl -X POST "https://vi.91jiguang.com/api/v1/generations?validate_only=true" \
+  -H "Authorization: Bearer $AI_MEDIA_API_KEY" -H "Content-Type: application/json" \
+  -d '{ "model": "<模型 id>", "input": { "prompt": "白色纯棉圆领 T 恤商品主图，纯白背景，1:1 构图" }, "parameters": {} }'
+
 # 2. 创建任务（扣积分；重试时保持同一个 Idempotency-Key）
 curl -X POST "https://vi.91jiguang.com/api/v1/generations" \
   -H "Authorization: Bearer $AI_MEDIA_API_KEY" \
@@ -150,8 +159,8 @@ curl -X POST "https://vi.91jiguang.com/api/v1/generations" \
   -H "Idempotency-Key: demo-001" \
   -d '{ "model": "<第 1 步返回的模型 id>", "input": { "prompt": "白色纯棉圆领 T 恤商品主图，纯白背景，1:1 构图" }, "parameters": {} }'
 
-# 3. 每 5–10 秒查一次，直到 status 为 succeeded / failed / canceled
-curl "https://vi.91jiguang.com/api/v1/generations/<任务 id>" -H "Authorization: Bearer $AI_MEDIA_API_KEY"
+# 3. 查结果，直到 status 为 succeeded / failed / canceled；带 wait_seconds 会在服务端等最多 25 秒，少轮询几次
+curl "https://vi.91jiguang.com/api/v1/generations/<任务 id>?wait_seconds=20" -H "Authorization: Bearer $AI_MEDIA_API_KEY"
 ```
 
 - [`examples/quickstart.py`](examples/quickstart.py)：只用 Python 标准库，按最低价挑一个图片模型出一张图

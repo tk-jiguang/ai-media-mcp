@@ -36,12 +36,16 @@ Other MCP clients use the same URL and header; field names vary by client (`type
 
 ## Tools
 
+Connecting and listing tools works without an API key; calling a tool requires one. Every error carries `retryable`, `retry_after_seconds` and `action` (wait and retry / fix the request / switch model / ask the user).
+
 | Tool | Purpose | Charged |
 | --- | --- | --- |
-| `list_image_models` / `list_video_models` | Available models, parameter combinations and prices | No |
+| `list_image_models` / `list_video_models` | Available models and prices (the video catalog is a summary; use `get_model` for one model's full parameter combinations) | No |
+| `get_model` | One model's full parameters and options, allowed combinations and complete price table | No |
+| `quote_generation` | Dry run before ordering: checks model, assets and parameters by the same rules as a real order and returns the exact credits; creates nothing | No |
 | `create_image_generation` / `create_video_generation` | Create a generation task (requires `confirmed: true` and a stable `idempotency_key`) | Yes, refunded on failure |
 | `get_balance` | Check remaining credits (every tool result also carries `credits_balance`) | No |
-| `get_generation` / `list_generations` | Poll one task / list recent tasks | No |
+| `get_generation` / `list_generations` | Poll one task (optionally `wait_seconds`, up to 25 s server-side) / list recent tasks | No |
 | `prepare_image_upload` | Get an upload URL for a local reference image (public image URLs can be used directly) | No |
 | `list_assets` / `delete_asset` / `clear_unused_assets` | List and delete uploaded assets | No |
 | `get_webhook` / `set_webhook` / `test_webhook` / `delete_webhook` | Configure completion notifications | No |
@@ -55,7 +59,7 @@ Models, parameters and prices change; always read them from `list_*_models` (MCP
 
 ## REST API
 
-List models → create a task → poll until `succeeded`, `failed` or `canceled`. See [`examples/quickstart.py`](examples/quickstart.py) (standard library only) and [`examples/quickstart.mjs`](examples/quickstart.mjs) (Node.js 18+). Machine-readable spec: [OpenAPI JSON](https://vi.91jiguang.com/api/v1/openapi.json).
+List models → optionally dry-run with `POST /generations?validate_only=true` (free, creates nothing) → create a task → poll `GET /generations/{id}?wait_seconds=20` until `succeeded`, `failed` or `canceled`. See [`examples/quickstart.py`](examples/quickstart.py) (standard library only) and [`examples/quickstart.mjs`](examples/quickstart.mjs) (Node.js 18+). Machine-readable spec: [OpenAPI JSON](https://vi.91jiguang.com/api/v1/openapi.json).
 
 ## License
 
