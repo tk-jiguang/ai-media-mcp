@@ -20,7 +20,7 @@
 | 场景 | 说明 |
 | --- | --- |
 | 电商商品图 | 商品主图、模特上身图、场景图、海报，支持参考图 |
-| 带货短视频 | 文生视频、图生视频，部分模型支持参考视频 |
+| 带货短视频 | 文生视频、图生视频，部分模型支持参考视频、参考音频（指定配音、音色或背景声） |
 | 放进画布继续改 | 生成结果可以放进极光 AI 创作画布，在网页里接着编辑 |
 
 模型、参数和价格会调整，一律以接口实时返回为准（MCP 的 `list_image_models` / `list_video_models`，或 REST 的 `GET /models`）。
@@ -138,6 +138,7 @@ claude mcp add --transport http ai-media https://vi.91jiguang.com/api/mcp --head
 | `list_canvases` / `create_canvas` / `get_canvas` | 画布列表、新建、读取 | 否 |
 | `import_generation_to_canvas` | 把成功的图片或视频放进画布 | 否 |
 | `prepare_video_upload` | 本地 MP4 视频申请上传地址（爆款原片、参考视频） | 否 |
+| `prepare_audio_upload` | 本地音频申请上传地址（MP3、WAV、M4A、AAC、OGG），当参考音频用：给成片指定配音、音色或背景声 | 否 |
 | `create_viral_breakdown` / `get_viral_breakdown` / `list_viral_breakdowns` | 爆款复刻：拆解一条爆款带货视频（钩子、分段画面/口播、卖点、节奏） | 拆解 0.19 积分/条，失败退回 |
 | `create_clone_plan` / `get_clone_plan` | 爆款复刻：照着拆解给自己的商品写镜头表和出片提示词，再交给 `create_video_generation` | 否 |
 
