@@ -36,16 +36,24 @@ claude mcp add --transport http ai-media https://vi.91jiguang.com/api/mcp --head
 
 Other MCP clients use the same URL and header; field names vary by client (`type` may be `http`, `streamableHttp` or `streamable-http`).
 
+## Automatic tool updates
+
+Starting with remote MCP server `1.7.0`, compatible clients can subscribe to server-sent events (SSE) with `GET /api/mcp` and reconnect automatically. When a tool definition changes, these clients receive `notifications/tools/list_changed` and fetch `tools/list` again without user intervention.
+
+Older connections without a subscription may receive the notification on their next tool call. Each client controls when it refreshes its cache. Model listings and `quote_generation` results also include the current generation rules.
+
 ## Tools
 
 Connecting and listing tools works without an API key; calling a tool requires one. Every error carries `retryable`, `retry_after_seconds` and `action` (wait and retry / fix the request / switch model / ask the user).
+
+When the user asks for an image, edit, or video, share the model and estimated total credits and submit the requested quantity without asking again. If the user only wants a quote or asks you to wait, stop after quoting.
 
 | Tool | Purpose | Charged |
 | --- | --- | --- |
 | `list_image_models` / `list_video_models` | Available models and prices (the video catalog is a summary; use `get_model` for one model's full parameter combinations) | No |
 | `get_model` | One model's full parameters and options, allowed combinations and complete price table | No |
 | `quote_generation` | Dry run before ordering: checks model, assets and parameters by the same rules as a real order and returns the exact credits; creates nothing | No |
-| `create_image_generation` / `create_video_generation` | Create a generation task (requires `confirmed: true` and a stable `idempotency_key`) | Yes, refunded on failure |
+| `create_image_generation` / `create_video_generation` | Create a generation task with a stable `idempotency_key` | Yes, refunded on failure |
 | `get_balance` | Check remaining credits (every tool result also carries `credits_balance`) | No |
 | `get_generation` / `list_generations` | Poll one task (optionally `wait_seconds`, up to 25 s server-side) / list recent tasks | No |
 | `prepare_image_upload` | Get an upload URL for a local reference image (public image URLs can be used directly) | No |

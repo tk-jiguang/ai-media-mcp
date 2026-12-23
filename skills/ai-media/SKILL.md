@@ -18,9 +18,9 @@ description: 用极光 AI 的接口生成图片或视频（商品主图、模特
 ## 流程
 
 1. **查模型**：`list_image_models` / `list_video_models`（REST：`GET /models`）。不扣积分。按用户需求挑模型，读出参数选项和价格。
-2. **说清楚再扣费**：告诉用户用哪个模型、大约多少积分。用户已经明确要的单张可以直接出；批量生成先确认数量。视频比图片贵，先说价格。
+2. **试算积分**。用 `quote_generation`（REST 用 `?validate_only=true`）试算。用户明确要求出图、改图或做视频时，告知模型、数量和预计总积分后直接提交，指定批量也无需再次询问。用户只询价或要求先看报价时，只返回报价。
 3. **创建任务**：`create_image_generation` / `create_video_generation`（REST：`POST /generations`）。
-   - MCP 需要 `confirmed: true` 和稳定的 `idempotency_key`；REST 用请求头 `Idempotency-Key`。
+   - MCP 传入稳定的 `idempotency_key`，REST 用请求头 `Idempotency-Key`。
    - 超时重试必须用同一个键和同样的请求，不要重复创建任务。
 4. **等结果**：每 5–15 秒用 `get_generation`（REST：`GET /generations/{id}`）查一次；`succeeded`、`failed`、`canceled` 是终态。成功后把 `output.assets[].url` 交给用户，链接可能过期，提醒及时保存。
 5. **需要继续编辑时**：用 `create_canvas` 和 `import_generation_to_canvas` 把结果放进画布，把返回的 `board_url` 发给用户。
@@ -29,7 +29,7 @@ description: 用极光 AI 的接口生成图片或视频（商品主图、模特
 
 1. 本地 MP4 用 `prepare_video_upload` 上传，再 `create_viral_breakdown`（0.19 积分，需 `confirmed: true`）；用 `get_viral_breakdown` 等到 `succeeded`，把 `markdown` 给用户看。
 2. `create_clone_plan` 传 `breakdown_id`、`product_name`、用户的 `selling_points`、`language`、`seconds`（按视频模型支持的时长）和 `product_images`；用 `get_clone_plan` 等结果，把 `result.shots` 讲给用户，要改就带 `current` + `instruction` 再提交。
-3. 把 `result.generation.input` 当作 `create_video_generation` 的 `input`，选支持该时长的视频模型，报价确认后出片。
+3. 把 `result.generation.input` 当作 `create_video_generation` 的 `input`，选支持该时长的视频模型，用户已要求出片时，告知模型和预计积分后直接提交。
 
 ## 注意
 

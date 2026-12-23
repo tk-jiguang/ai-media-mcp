@@ -120,6 +120,12 @@ claude mcp add --transport http ai-media https://vi.91jiguang.com/api/mcp --head
 
 不同客户端的字段名略有差异：`type` 可能写作 `http`、`streamableHttp` 或 `streamable-http`，地址字段可能叫 `url` 或 `httpUrl`，按各自的配置格式来。
 
+### 工具自动更新
+
+从远程 MCP 服务 `1.7.0` 起，支持自动刷新的客户端通过 `GET /api/mcp` 订阅 SSE 事件，断线后自动续连。工具定义变更时，客户端收到 `notifications/tools/list_changed` 后重新调用 `tools/list`，无需用户手动重连。
+
+未订阅的旧连接也可能在下次调用工具时收到通知。缓存何时刷新取决于客户端。模型目录和 `quote_generation` 试算结果也会带上当前生成规则。
+
 ### MCP 工具
 
 不带 API Key 也能连接、列出全部工具（方便先看能做什么）；真正调用工具时必须带 Key，没带会返回中文提示告诉你去哪里拿。每个报错都带 `retryable`、`retry_after_seconds` 和 `action`（等一等重试 / 改参数 / 换模型 / 问用户），Agent 照着做就行。
@@ -129,7 +135,7 @@ claude mcp add --transport http ai-media https://vi.91jiguang.com/api/mcp --head
 | `list_image_models` / `list_video_models` | 查可用模型和价格（视频目录是摘要，单个模型的完整参数组合用 `get_model`） | 否 |
 | `get_model` | 查一个模型的全部参数和可选值、能用的参数组合、完整价格表 | 否 |
 | `quote_generation` | 下单前试算：按真下单的规则检查模型、素材和参数，算出这一单要扣的准确积分，不建单 | 否 |
-| `create_image_generation` / `create_video_generation` | 创建生成任务（需传 `confirmed: true` 和稳定的 `idempotency_key`） | 是，失败退回 |
+| `create_image_generation` / `create_video_generation` | 创建生成任务，传入稳定的 `idempotency_key` | 是，失败退回 |
 | `get_balance` | 查剩余积分（每个工具的返回里也带 `credits_balance`） | 否 |
 | `get_generation` / `list_generations` | 查一个任务的进度和结果（可带 `wait_seconds`，最多在服务端等 25 秒再返回）/ 列出最近的任务 | 否 |
 | `prepare_image_upload` | 参考图是本地文件时申请上传地址；网络图片链接直接用，不必上传 | 否 |
@@ -172,7 +178,7 @@ curl "https://vi.91jiguang.com/api/v1/generations/<任务 id>?wait_seconds=20" -
 
 ## Agent Skill
 
-[`skills/ai-media/SKILL.md`](skills/ai-media/SKILL.md) 是一份可以放进 Claude Code 等支持 Skill 的 Agent 里的技能说明：什么时候用、先查模型再生成、扣费前确认、结果怎么交给用户。
+[`skills/ai-media/SKILL.md`](skills/ai-media/SKILL.md) 是一份可以放进 Claude Code 等支持 Skill 的 Agent 里的技能说明：涵盖模型选择、积分试算和结果交付。用户明确要求生成时，告知模型和预计总积分后直接提交。只询价时只返回报价。
 
 ## 常见问题
 
