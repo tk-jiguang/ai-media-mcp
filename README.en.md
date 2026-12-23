@@ -9,6 +9,8 @@ A hosted (remote) MCP server and REST API that lets AI agents such as Claude Cod
 - Auth: `Authorization: Bearer <API key>` — create a key in the [developer center](https://vi.91jiguang.com/developer)
 - Billing: pay-as-you-go credits. Listing models and polling tasks are free; creating a task is charged and refunded automatically if it fails
 - Live pricing: [model price table](https://vi.91jiguang.com/model-pricing) ([Markdown](https://vi.91jiguang.com/model-pricing.md), prices in credits and CNY)
+- One page per model (Chinese): [model catalog](https://vi.91jiguang.com/models) with live price, limits, 7-day success rate and API / MCP examples; [ranked by price per second](https://vi.91jiguang.com/models/top/cheapest-ai-video-models) and [by success rate](https://vi.91jiguang.com/models/top/ai-model-success-rate)
+- 400+ copy-ready product image and product video prompts (Chinese): [prompt library](https://vi.91jiguang.com/prompts)
 - Full guide for agents (Chinese, always up to date): [agent-guide.md](https://vi.91jiguang.com/api/v1/agent-guide.md)
 
 Nothing to deploy: this repository only contains client configuration, examples and an agent skill. The site, documentation and billing are in Chinese; payment is in CNY.

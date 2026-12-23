@@ -28,58 +28,80 @@
 <!-- PRICES:START -->
 ## 价格示例
 
-下面是 2026-12-20 01:25（北京时间）的工作台价格快照（人民币按「体验档」档位（¥30 = 30 积分）折算，¥1/积分）。模型会上新、下线和调价，**以[实时价格表](https://vi.91jiguang.com/model-pricing)为准**；通过接口调用时，开放了哪些模型、每个模型当前的价格，都以接口 GET /models 的返回为准。
+下面是 2026-12-23 22:02（北京时间）的工作台价格快照（人民币按「体验档」档位（¥30 = 30 积分）折算，¥1/积分）。模型会上新、下线和调价，**以[实时价格表](https://vi.91jiguang.com/model-pricing)为准**；通过接口调用时，开放了哪些模型、每个模型当前的价格，都以接口 GET /models 的返回为准。
 
 「/次」是每次生成扣的积分；「/张」「/条」是按数量计费，一次生成多张图或多条视频时乘以数量。
 
 **图片模型**
 
-| 模型 | 价格 | 约合人民币 | 分辨率 | 画面比例 |
-| --- | --- | --- | --- | --- |
-| GPT-Image-2.6 GIF动图 | 0.03 积分/次 | ¥0.03 | 1K | 1:1 / 16:9 / 9:16 / 4:3 / 3:4 |
-| GPT-Image-2.6 最强 | 0.03–0.26 积分/次 | ¥0.03–¥0.26 | 1K / 2K / 4K | 1:1 / 4:3 / 3:4 / 16:9 / 9:16 / 3:2 / 2:3 / 21:9 |
-| GPT-Image-2.5-sunburst | 0.03–0.26 积分/次 | ¥0.03–¥0.26 | 1K / 2K / 4K | 1:1 / 4:3 / 3:4 / 16:9 / 9:16 / 3:2 / 2:3 / 21:9 |
-| GPT-Image-2.5-flare 快速 | 0.03–0.26 积分/次 | ¥0.03–¥0.26 | 1K / 2K / 4K | 1:1 / 4:3 / 3:4 / 16:9 / 9:16 / 3:2 / 2:3 / 21:9 |
-| GPT-Image-2 | 0.03–0.26 积分/张 | ¥0.03–¥0.26 | 1K / 2K / 4K | 1:1 / 3:2 / 2:3 / 4:3 / 3:4 / 16:9 / 9:16 / 21:9 |
-| Nano Banana 2.1 | 0.07–0.32 积分/张 | ¥0.07–¥0.32 | 1K / 2K / 4K | 1:1 / 16:9 / 9:16 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9 |
-| Gemini 3.1 Flash Image | 0.07–0.32 积分/张 | ¥0.07–¥0.32 | 1K / 2K / 4K | 1:1 / 4:3 / 3:4 / 16:9 / 9:16 |
-| Seedream 5.5 | 0.12–0.22 积分/次 | ¥0.12–¥0.22 | 2K | 1:1 / 4:3 / 3:4 / 16:9 / 9:16 / 3:2 / 2:3 / 21:9 / 20:3 |
-| Nano Banana 3 | 0.17–0.8 积分/张 | ¥0.17–¥0.8 | 1K / 2K / 4K / 8K | 1:1 / 16:9 / 9:16 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9 |
+| 模型 | 价格 | 约合人民币 | 分辨率 | 画面比例 | API 模型 ID |
+| --- | --- | --- | --- | --- | --- |
+| GPT-Image-2.6 GIF动图（也写作 GPT Image 2.6 GIF） | 0.03 积分/次 | ¥0.03 | 1K | 1:1 / 16:9 / 9:16 / 4:3 / 3:4 | `gpt-image-2.6-gif` |
+| GPT-Image-2.6 最强（也写作 GPT Image 2.6） | 0.03–0.26 积分/次 | ¥0.03–¥0.26 | 1K / 2K / 4K | 1:1 / 4:3 / 3:4 / 16:9 / 9:16 / 3:2 / 2:3 / 21:9 | `gpt-image-2.6` |
+| GPT-Image-2.5-sunburst（也写作 GPT Image 2.5 sunburst） | 0.03–0.26 积分/次 | ¥0.03–¥0.26 | 1K / 2K / 4K | 1:1 / 4:3 / 3:4 / 16:9 / 9:16 / 3:2 / 2:3 / 21:9 | `gpt-image-2.5-sunburst` |
+| GPT-Image-2.5-flare 快速（也写作 GPT Image 2.5 flare） | 0.03–0.26 积分/次 | ¥0.03–¥0.26 | 1K / 2K / 4K | 1:1 / 4:3 / 3:4 / 16:9 / 9:16 / 3:2 / 2:3 / 21:9 | `gpt-image-2.5-flare-fast` |
+| GPT-Image-2（也写作 GPT Image 2） | 0.03–0.26 积分/张 | ¥0.03–¥0.26 | 1K / 2K / 4K | 1:1 / 3:2 / 2:3 / 4:3 / 3:4 / 16:9 / 9:16 / 21:9 | `unified-gpt-image-2` |
+| Nano Banana 2.1 | 0.07–0.32 积分/张 | ¥0.07–¥0.32 | 1K / 2K / 4K | 1:1 / 16:9 / 9:16 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9 | `nano-banana-2.1` |
+| Gemini 3.1 Flash Image | 0.07–0.32 积分/张 | ¥0.07–¥0.32 | 1K / 2K / 4K | 1:1 / 4:3 / 3:4 / 16:9 / 9:16 | `unified-gemini-3.1-flash-image` |
+| Seedream 5.5 | 0.12–0.22 积分/次 | ¥0.12–¥0.22 | 2K | 1:1 / 4:3 / 3:4 / 16:9 / 9:16 / 3:2 / 2:3 / 21:9 / 20:3 | `seedream-5.5` |
+| Muse Image 2.0 | 0.13–0.23 积分/次 | ¥0.13–¥0.23 | 2K | 1:1 / 4:3 / 3:4 / 16:9 / 9:16 / 3:2 / 2:3 / 5:4 / 4:5 / 21:9 | `muse-image-2.0` |
+| Nano Banana 3 | 0.17–0.8 积分/张 | ¥0.17–¥0.8 | 1K / 2K / 4K / 8K | 1:1 / 16:9 / 9:16 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9 | `nano-banana-3` |
 
 **视频模型**
 
-| 模型 | 价格 | 约合人民币 | 时长 | 分辨率 | 画面比例 |
-| --- | --- | --- | --- | --- | --- |
-| Grok1.5 Pro | 0.3–2.6 积分/次 | ¥0.3–¥2.6 | 3–15 秒 | 480p / 720p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 |
-| MiniMax H3 | 0.65–1.5 积分/次 | ¥0.65–¥1.5 | 5–15 秒 | 480p / 768p | 9:16 / 1:1 / 3:4 / 4:3 / 16:9 / 2:3 / 3:2 / 21:9 |
-| Gemini Omni 1.2（有水印） | 0.7–1.25 积分/条 | ¥0.7–¥1.25 | 4–15 秒 | 720p | 16:9 / 9:16 |
-| Gemini Omni 1.2（无水印） | 0.7–1.25 积分/条 | ¥0.7–¥1.25 | 4–15 秒 | 720p | 16:9 / 9:16 |
-| Veo 3.1 Lite | 0.9 积分/条 | ¥0.9 | 8 秒 | 720p | 16:9 / 9:16 |
-| Seedance2.0-Mini | 1–2.5 积分/次 | ¥1–¥2.5 | 5–15 秒 | 720p / 480p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 21:9 |
-| Muse | 1–3 积分/次 | ¥1–¥3 | 10–60 秒 | 720p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 |
-| Seedance2.0 Fast 特价版 | 1.25 积分/次 | ¥1.25 | 5–15 秒 | 720p | 9:16 |
-| Seedance2.0 满血 特价版 | 1.25 积分/次 | ¥1.25 | 5–15 秒 | 720p | 9:16 |
-| Seedance2.0-Mini 特价版 | 1.25 积分/次 | ¥1.25 | 5–15 秒 | 720p | 9:16 |
-| HappyWan | 1.4–36 积分/次 | ¥1.4–¥36 | 4–45 秒 | 480p / 720p / 1080p | 16:9 / 9:16 |
-| Vidu Q4 | 1.5 积分/次 | ¥1.5 | 4–10 秒 | 720p | 16:9 / 9:16 |
-| Seedance2.0 满血 | 1.5–5.5 积分/次 | ¥1.5–¥5.5 | 4–15 秒 | 720p / 480p | 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16 |
-| Seedance 2.0满血 (升级加速) | 1.5–5.5 积分/次 | ¥1.5–¥5.5 | 4–15 秒 | 720p / 480p | 16:9 / 9:16 |
-| Seedance2.5 Flash | 1.5–8.5 积分/次 | ¥1.5–¥8.5 | 5–30 秒 | 720p / 480p | 16:9 / 9:16 / 1:1 / 3:4 |
-| 可灵 4.5 | 1.55–33.75 积分/次 | ¥1.55–¥33.75 | 4–45 秒 | 480p / 1080p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 21:9 |
-| Grok1.5 标准版 | 1.75 积分/次 | ¥1.75 | 6–15 秒 | 480p / 720p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 |
-| 可灵 4.0 Flash | 1.75 积分/次 | ¥1.75 | 4–10 秒 | 720p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 |
-| Seedance2.6 Flash | 1.75–8.25 积分/次 | ¥1.75–¥8.25 | 4–30 秒 | 720p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 |
-| Seedance2.0 Fast | 2–2.5 积分/次 | ¥2–¥2.5 | 4–15 秒 | 720p / 480p | 16:9 / 9:16 / 1:1 / 3:4（3:4 仅 5–15 秒） |
-| Seedance2.5 | 2–36 积分/次 | ¥2–¥36 | 5–30 秒 | 720p / 480p / 1080p | 16:9 / 9:16 / 1:1 / 3:4 |
-| Wan 3.0 | 2.1–14.25 积分/次 | ¥2.1–¥14.25 | 5–30 秒 | 480p / 720p | 16:9 / 9:16 |
-| Seedance2.6 | 2.2–11.25 积分/次 | ¥2.2–¥11.25 | 4–30 秒 | 720p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 |
-| Seedance2.6 Flash 按次 | 5.25 积分/次 | ¥5.25 | 5–30 秒 | 720p | 16:9 / 9:16 |
-| Seedance2.5 特价版 | 5.5 积分/次 | ¥5.5 | 5–30 秒 | 720p | 9:16 / 1:1 / 3:4 / 4:3 / 16:9 / 21:9 / auto |
-| MAGI-2 | 6.25–6.75 积分/次 | ¥6.25–¥6.75 | 5–30 秒 | 720p / 1080p | 9:16 / 16:9 / 3:4 |
-| Seedance2.6 按次 | 7 积分/次 | ¥7 | 5–30 秒 | 720p | 16:9 / 9:16 / 1:1 |
-| Seedance2.5 按次 | 9.5–16 积分/次 | ¥9.5–¥16 | 5–30 秒 | 720p | 16:9 / 9:16 / 1:1 / 3:4 |
+| 模型 | 价格 | 约合人民币 | 折合每秒 | 时长 | 分辨率 | 画面比例 | API 模型 ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Grok1.5 Pro（也写作 Grok 1.5 Pro） | 0.3–2.6 积分/次 | ¥0.3–¥2.6 | ¥0.10/秒 | 3–15 秒 | 480p / 720p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 | `unified-grok-1.5-pro` |
+| MiniMax H3 | 0.65–1.5 积分/次 | ¥0.65–¥1.5 | ¥0.07/秒 | 5–15 秒 | 480p / 768p | 9:16 / 1:1 / 3:4 / 4:3 / 16:9 / 2:3 / 3:2 / 21:9 | `unified-minimaxh3` |
+| Gemini Omni 1.2（有水印） | 0.7–1.25 积分/条 | ¥0.7–¥1.25 | ¥0.08/秒 | 4–15 秒 | 720p | 16:9 / 9:16 | `gemini-omni-1.2` |
+| Gemini Omni 1.2（无水印） | 0.7–1.25 积分/条 | ¥0.7–¥1.25 | ¥0.08/秒 | 4–15 秒 | 720p | 16:9 / 9:16 | `gemini-omni-1.2-2` |
+| Veo 3.1 Lite | 0.9 积分/条 | ¥0.9 | ¥0.11/秒 | 8 秒 | 720p | 16:9 / 9:16 | `unified-veo-3.1-lite` |
+| Seedance2.0-Mini（也写作 Seedance 2.0 Mini） | 1–2.5 积分/次 | ¥1–¥2.5 | ¥0.10/秒 | 5–15 秒 | 720p / 480p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 21:9 | `unified-seedance-2.0-mini` |
+| Muse 2.0 | 1–3.3 积分/次 | ¥1–¥3.3 | ¥0.10/秒 | 5–30 秒 | 720p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 | `muse` |
+| Seedance2.0 Fast 特价版 | 1.25 积分/次 | ¥1.25 | ¥0.08/秒 | 5–15 秒 | 720p | 9:16 | `seedance-2.0-fast-2` |
+| Seedance2.0 满血 特价版 | 1.25 积分/次 | ¥1.25 | ¥0.08/秒 | 5–15 秒 | 720p | 9:16 | `seedance-2.0-pro-2` |
+| Seedance2.0-Mini 特价版 | 1.25 积分/次 | ¥1.25 | ¥0.08/秒 | 5–15 秒 | 720p | 9:16 | `seedance-2.0-mini-2` |
+| HappyWan | 1.4–36 积分/次 | ¥1.4–¥36 | ¥0.22/秒 | 4–45 秒 | 480p / 720p / 1080p | 16:9 / 9:16 | `happywan` |
+| Vidu Q4 | 1.5 积分/次 | ¥1.5 | ¥0.15/秒 | 4–10 秒 | 720p | 16:9 / 9:16 | `vidu-q4` |
+| Seedance2.0 满血（也写作 Seedance 2.0） | 1.5–5.5 积分/次 | ¥1.5–¥5.5 | ¥0.19/秒 | 4–15 秒 | 720p / 480p | 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16 | `seedance-2.0-pro` |
+| Seedance 2.0满血 (升级加速) | 1.5–5.5 积分/次 | ¥1.5–¥5.5 | ¥0.19/秒 | 4–15 秒 | 720p / 480p | 16:9 / 9:16 | `seedance-2.0-pro-turbo` |
+| Seedance2.5 Flash（也写作 Seedance 2.5 Flash） | 1.5–8.5 积分/次 | ¥1.5–¥8.5 | ¥0.19/秒 | 5–30 秒 | 720p / 480p | 16:9 / 9:16 / 1:1 / 3:4 | `seedance-2.5-flash` |
+| 可灵 4.5（也写作 Kling 4.5） | 1.55–33.75 积分/次 | ¥1.55–¥33.75 | ¥0.27/秒 | 4–45 秒 | 480p / 1080p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 21:9 | `kling-4.5` |
+| Grok1.5 标准版（也写作 Grok 1.5） | 1.75 积分/次 | ¥1.75 | ¥0.12/秒 | 6–15 秒 | 480p / 720p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 | `grok-1.5-standard` |
+| 可灵 4.0 Flash（也写作 Kling 4.0 Flash） | 1.75 积分/次 | ¥1.75 | ¥0.18/秒 | 4–10 秒 | 720p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 | `kling-4.0-flash` |
+| Seedance2.6 Flash（也写作 Seedance 2.6 Flash） | 1.75–8.25 积分/次 | ¥1.75–¥8.25 | ¥0.28/秒 | 4–30 秒 | 720p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 | `seedance-2.6-flash` |
+| Seedance2.0 Fast（也写作 Seedance 2.0 Fast） | 2–2.5 积分/次 | ¥2–¥2.5 | ¥0.13/秒 | 4–15 秒 | 720p / 480p | 16:9 / 9:16 / 1:1 / 3:4（3:4 仅 5–15 秒） | `seedance-2.0-fast` |
+| Seedance2.5（也写作 Seedance 2.5） | 2–36 积分/次 | ¥2–¥36 | ¥0.34/秒 | 5–30 秒 | 720p / 480p / 1080p | 16:9 / 9:16 / 1:1 / 3:4 | `seedance-2.5` |
+| Wan 3.0（也写作 万相 3.0） | 2.1–14.25 积分/次 | ¥2.1–¥14.25 | ¥0.32/秒 | 5–30 秒 | 480p / 720p | 16:9 / 9:16 | `wan-3.0` |
+| Seedance2.6（也写作 Seedance 2.6） | 2.2–11.25 积分/次 | ¥2.2–¥11.25 | ¥0.38/秒 | 4–30 秒 | 720p | 16:9 / 9:16 / 1:1 / 4:3 / 3:4 | `seedance-2.6` |
+| Seedance2.6 Flash 按次 | 5.25 积分/次 | ¥5.25 | ¥0.18/秒 | 5–30 秒 | 720p | 16:9 / 9:16 | `seedance-2.6-flash-per-task` |
+| Seedance2.5 特价版 | 5.5 积分/次 | ¥5.5 | ¥0.18/秒 | 5–30 秒 | 720p | 9:16 / 1:1 / 3:4 / 4:3 / 16:9 / 21:9 / auto | `seedance-2.5-2` |
+| MAGI-2（也写作 MAGI 2） | 6.25–6.75 积分/次 | ¥6.25–¥6.75 | ¥0.21/秒 | 5–30 秒 | 720p / 1080p | 9:16 / 16:9 / 3:4 | `magi-2` |
+| Seedance2.6 按次 | 7 积分/次 | ¥7 | ¥0.23/秒 | 5–30 秒 | 720p | 16:9 / 9:16 / 1:1 | `seedance-2.6-per-task` |
+| Seedance2.5 按次 | 9.5–16 积分/次 | ¥9.5–¥16 | ¥0.53/秒 | 5–30 秒 | 720p | 16:9 / 9:16 / 1:1 / 3:4 | `seedance-2.5-per-task` |
 
 <!-- PRICES:END -->
+
+<!-- MODELS:START -->
+## 每个模型一页
+
+同一代模型的官方版、特价版、按秒、按次归在一页：实时价格、时长和分辨率、近 7 天成功率、API 和 MCP 调用示例都在上面。全部模型见[模型目录](https://vi.91jiguang.com/models)。
+
+- 视频模型：[Seedance 2.6（即梦）](https://vi.91jiguang.com/models/seedance-2-6)、[Seedance 2.5（即梦）](https://vi.91jiguang.com/models/seedance-2-5)、[Seedance 2.0（即梦）](https://vi.91jiguang.com/models/seedance-2-0)、[Gemini Omni 1.2](https://vi.91jiguang.com/models/gemini-omni-1-2)、[可灵 4.5（Kling 4.5 Preview）](https://vi.91jiguang.com/models/kling-4-5)、[可灵 4.0（Kling 4.0 Flash）](https://vi.91jiguang.com/models/kling-4-0)、[Veo 3.1（Google Veo 3.1 Lite）](https://vi.91jiguang.com/models/veo-3-1)、[Wan 3.0（万相 3.0）](https://vi.91jiguang.com/models/wan-3-0)、[HappyWan](https://vi.91jiguang.com/models/happywan)、[Grok 1.5（Grok Imagine Video 1.5）](https://vi.91jiguang.com/models/grok-imagine-video-1-5)、[Vidu Q4](https://vi.91jiguang.com/models/vidu-q4)、[MiniMax H3](https://vi.91jiguang.com/models/minimax-h3)、[Muse 2.0（Muse Video 2）](https://vi.91jiguang.com/models/muse-video-2)、[MAGI-2](https://vi.91jiguang.com/models/magi-2)
+- 图片模型：[GPT-Image-2.6](https://vi.91jiguang.com/models/gpt-image-2-6)、[GPT-Image-2.5](https://vi.91jiguang.com/models/gpt-image-2-5)、[GPT-Image-2](https://vi.91jiguang.com/models/gpt-image-2)、[Nano Banana 3](https://vi.91jiguang.com/models/nano-banana-3)、[Nano Banana 2.1](https://vi.91jiguang.com/models/nano-banana-2-1)、[Gemini 3.1 Flash Image（Nano Banana 2）](https://vi.91jiguang.com/models/gemini-3-1-flash-image)、[Seedream 5.5（即梦 / 豆包）](https://vi.91jiguang.com/models/seedream-5-5)、[Muse Image 2.0](https://vi.91jiguang.com/models/muse-image-2)
+
+不知道选哪个，看榜单（按实时价格和近 7 天真实订单排）：
+
+- [每秒最便宜的 AI 视频模型](https://vi.91jiguang.com/models/top/cheapest-ai-video-models)：按 720P 每秒标价从低到高排，480P、1080P 另列，附 5 到 45 秒各选哪个最省
+- [一次能出最长视频的 AI 模型](https://vi.91jiguang.com/models/top/longest-ai-video-models)：一次生成 20 秒以上的视频模型，按最长时长排，写清最长那一条要多少钱
+- [支持参考视频的 AI 视频模型](https://vi.91jiguang.com/models/top/reference-video-models)：能传几条参考视频、最长几秒、要不要另外加钱，一张表比完
+- [按次计费的 AI 视频模型](https://vi.91jiguang.com/models/top/pay-per-clip-video-models)：选几秒都是同一个价的视频模型，附做到多长才比按时长计价的版本省
+- [每张最便宜的 AI 图片模型](https://vi.91jiguang.com/models/top/cheapest-ai-image-models)：按 2K 一张的标价从低到高排，1K、4K 和原图直出的价格放在同一行
+- [AI 模型成功率和出片时间排行](https://vi.91jiguang.com/models/top/ai-model-success-rate)：近 7 天真实订单的成功率、单量和出片时间，视频和图片分开排
+
+提示词没头绪，可以抄[电商提示词库](https://vi.91jiguang.com/prompts)：四百多条商品图和带货视频提示词，都带示例图或成片，不用登录就能复制。
+
+<!-- MODELS:END -->
 
 ## 接入：MCP（推荐）
 
@@ -196,6 +218,8 @@ curl "https://vi.91jiguang.com/api/v1/generations/<任务 id>?wait_seconds=20" -
 
 - 极光 AI 工作台：<https://vi.91jiguang.com>
 - 模型价格表：<https://vi.91jiguang.com/model-pricing>
+- 模型目录：<https://vi.91jiguang.com/models>
+- 电商提示词库：<https://vi.91jiguang.com/prompts>
 - 接口文档：<https://vi.91jiguang.com/developers/docs>
 - Agent 接入指南：<https://vi.91jiguang.com/api/v1/agent-guide.md>
 - TK极光官网：<https://www.91jiguang.com>
